@@ -7,12 +7,13 @@ on:
       - "develop"
     tags:
       - "v[0-9]+.[0-9]+.[0-9]+"
-    # paths-ignore cannot re-include a file. Keep other .github pushes
-    # skipped, but run when this workflow itself changes.
+    # paths-ignore cannot re-include a file. Keep docs-only and other
+    # .github pushes skipped, but run when this workflow itself changes.
     # Tag pushes do not use path filters.
     paths:
       - "**"
       - "!.github/**"
+      - "!docs/**"
       - ".github/workflows/appinspect.yml"
   pull_request:
     branches:
